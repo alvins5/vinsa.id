@@ -89,7 +89,7 @@ export default defineNuxtConfig({
     pageTransition: { name: "page", mode: "out-in" },
   },
   site: {
-    url: "https://vinsa.site",
+    url: "https://vinsa.id",
     name: "Alvinsa Isnanda Putra",
     description: "Network Engineer specializing in MikroTik, networking, and cybersecurity. MTCNA & MTCTCE certified.",
     defaultLocale: "en",

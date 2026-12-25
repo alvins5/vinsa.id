@@ -720,13 +720,13 @@ const navigationLinks: NavigationLink[] = [
 const contactInfo: ContactInfo[] = [
     {
         title: 'Website',
-        link: 'https://vinsa.site',
-        displayText: 'vinsa.site'
+        link: 'https://vinsa.id',
+        displayText: 'vinsa.id'
     },
     {
         title: 'Email',
-        link: 'mailto:mail@vinsa.site',
-        displayText: 'mail@vinsa.site'
+        link: 'mailto:alvinsa.i.p@gmail.com',
+        displayText: 'alvinsa.i.p@gmail.com'
     },
     {
         title: 'LinkedIn',
