@@ -16,9 +16,9 @@
 					<span class="text-xl uppercase font-[Inter] font-black tracking-tighter">vinsa.id</span>
 				</NuxtLink>
 
-				<div class="flex items-center gap-3 lg:gap-4">
+				<div class="flex items-center gap-2 lg:gap-4">
 					<div class="hidden lg:flex items-center gap-4">
-						<NuxtLink v-for="item in navItems" :key="item.title" :to="item.href" :class="[
+						<NuxtLink v-for="item in navItems" :key="item.href" :to="item.href" :class="[
 							'relative px-2 py-1 uppercase text-sm transition-all duration-200 rounded-md group',
 							$route.path === item.href || ($route.path.startsWith(item.href) && item.href !== '/')
 								? 'text-white bg-black dark:text-black dark:bg-white'
@@ -27,6 +27,7 @@
 							<span class="relative z-10 font-bold">{{ item.title }}</span>
 						</NuxtLink>
 					</div>
+					<LanguageToggle />
 					<ThemeToggle />
 				</div>
 			</div>
@@ -35,26 +36,16 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [
-	{
-		title: "Home",
-		href: "/",
-	},
-	{
-		title: "About",
-		href: "/about",
-	},
-	{
-		title: "Achievements",
-		href: "/achievements",
-	},
-	{
-		title: "Certificates",
-		href: "/certificates",
-	},
-	{
-		title: "Contact",
-		href: "/contact",
-	},
-]
+const { locale } = useLocale()
+
+const navItems = computed(() => {
+	const t = siteTranslations[locale.value].nav
+	return [
+		{ title: t.home, href: "/" },
+		{ title: t.about, href: "/about" },
+		{ title: t.achievements, href: "/achievements" },
+		{ title: t.certificates, href: "/certificates" },
+		{ title: t.contact, href: "/contact" },
+	]
+})
 </script>

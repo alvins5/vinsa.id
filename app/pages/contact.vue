@@ -7,12 +7,12 @@
             <div v-if="showToast"
                 class="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-50 bg-black text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-2">
                 <Icon name="heroicons:check-circle" size="20" class="text-green-400" />
-                <span class="font-medium">Discord username copied to clipboard!</span>
+                <span class="font-medium">{{ t.copiedToast }}</span>
             </div>
         </Transition>
 
         <!-- Header -->
-        <PageHeader title="Contact" />
+        <PageHeader :title="t.title" />
 
         <!-- Contact Cards -->
         <div class="flex flex-wrap justify-center gap-6 mb-12">
@@ -116,11 +116,14 @@
 import { ref, onMounted, computed, type Ref, type ComputedRef } from 'vue'
 import type { DiscordActivity } from '~/utils/discord'
 
+const { locale } = useLocale()
+const t = computed(() => siteTranslations[locale.value].contact)
+
 useSeoMeta({
-    title: 'Contact - Alvinsa Isnanda Putra',
-    description: 'Get in touch with Alvinsa Isnanda Putra via email, LinkedIn, Instagram, Discord, or Telegram. Network Engineer available for opportunities and collaborations.',
-    ogTitle: 'Contact - Alvinsa Isnanda Putra',
-    ogDescription: 'Connect with Alvinsa Isnanda Putra - Network Engineer. Available via email, LinkedIn, Instagram, Discord, and Telegram.',
+    title: () => t.value.seoTitle,
+    description: () => t.value.seoDescription,
+    ogTitle: () => t.value.ogTitle,
+    ogDescription: () => t.value.ogDescription,
     ogImage: 'https://vinsa.id/og-image.png',
 })
 

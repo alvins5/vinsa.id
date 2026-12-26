@@ -1,7 +1,7 @@
 <template>
     <div class="flex items-center h-full">
         <button class="cursor-pointer text-black dark:text-neutral-100 flex items-center h-full w-full justify-center"
-            aria-label="Open navigation menu" :aria-expanded="isOpen" aria-controls="sidebar-panel" @click="handleOpen">
+            :aria-label="sidebarCopy.openMenu" :aria-expanded="isOpen" aria-controls="sidebar-panel" @click="handleOpen">
             <Icon name="heroicons-outline:menu-alt-2" size="24"
                 class="text-black/60 hover:text-black dark:text-neutral-400 dark:hover:text-white transition duration-200" />
         </button>
@@ -21,9 +21,9 @@
                 <div class="flex justify-between">
                     <div class="items-center">
                         <span id="sidebar-title"
-                            class="text-sm text-center uppercase font tracking-tighter text-white font">Discover</span>
+                            class="text-sm text-center uppercase font tracking-tighter text-white font">{{ sidebarCopy.discover }}</span>
                     </div>
-                    <button class="text-white items-center cursor-pointer" aria-label="Close navigation menu"
+                    <button class="text-white items-center cursor-pointer" :aria-label="sidebarCopy.closeMenu"
                         @click="handleClose">
                         <Icon name="line-md:arrow-close-left" size="24" class="text-white" />
                     </button>
@@ -82,14 +82,20 @@ interface SplitTextInstance {
 }
 
 const route: RouteLocationNormalizedLoaded = useRoute()
+const { locale } = useLocale()
 
-const menuList: MenuItem[] = [
-    { menu: "Home", href: "/", pageInfo: "UwU" },
-    { menu: "About", href: "/about", pageInfo: ">_<" },
-    { menu: "Achievements", href: "/achievements", pageInfo: "\\o/" },
-    { menu: "Certificates", href: "/certificates", pageInfo: "📜" },
-    { menu: "Contact", href: "/contact", pageInfo: "@_@" },
-]
+const sidebarCopy = computed(() => siteTranslations[locale.value].sidebar)
+
+const menuList = computed<MenuItem[]>(() => {
+    const t = siteTranslations[locale.value].nav
+    return [
+        { menu: t.home, href: "/", pageInfo: "UwU" },
+        { menu: t.about, href: "/about", pageInfo: ">_<" },
+        { menu: t.achievements, href: "/achievements", pageInfo: "\\o/" },
+        { menu: t.certificates, href: "/certificates", pageInfo: "📜" },
+        { menu: t.contact, href: "/contact", pageInfo: "@_@" },
+    ]
+})
 
 const { sidebarOpen } = useSidebarState()
 
@@ -200,7 +206,7 @@ onUnmounted(() => {
 })
 
 const onHover = (index: number): void => {
-    const menuItem = menuList[index]
+    const menuItem = menuList.value[index]
     const refElement = infoRef.value[index]
 
     if (!refElement || !menuItem || isActiveRoute(menuItem.href)) return
@@ -228,7 +234,7 @@ const onHover = (index: number): void => {
 }
 
 const onLeave = (index: number): void => {
-    const menuItem = menuList[index]
+    const menuItem = menuList.value[index]
     if (!menuRef.value[index] || !menuItem || isActiveRoute(menuItem.href)) return
 
     // Clean up SplitText instance on mouse leave

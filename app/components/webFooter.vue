@@ -41,16 +41,21 @@ interface MenuItem {
     href: string
 }
 
-const menuItems: MenuItem[] = [
-    {
-        menu: "Credits",
-        href: "/credits",
-    },
-    {
-        menu: "Resume",
-        href: "/resume",
-    },
-]
+const { locale } = useLocale()
+
+const menuItems = computed<MenuItem[]>(() => {
+    const t = siteTranslations[locale.value].footer
+    return [
+        {
+            menu: t.credits,
+            href: "/credits",
+        },
+        {
+            menu: t.resume,
+            href: "/resume",
+        },
+    ]
+})
 
 const { sidebarOpen } = useSidebarState()
 

@@ -1,22 +1,22 @@
 <template>
     <div class="h-full">
-        <main class="h-full p-6 flex-col gap-8 lg:gap-24 flex lg:flex-row items-center justify-center">
-            <section aria-label="Profile Photo of Alvinsa Isnanda Putra">
+        <main class="h-full p-6 flex-col gap-8 lg:gap-16 flex lg:flex-row items-center justify-center">
+            <section aria-label="Profile Photo of Alvinsa Isnanda Putra" class="shrink-0">
                 <NuxtImg src="/avatar.png"
-                    alt="Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer and MikroTik Certified Professional"
-                    class="object-cover w-75 lg:w-125 aspect-square rounded-2xl cursor-pointer" loading="eager" fetchpriority="high" @click="openModal" />
+                    :alt="t.photoAlt"
+                    class="object-cover w-75 max-w-full lg:w-125 xl:w-[540px] aspect-square rounded-2xl cursor-pointer" loading="eager" fetchpriority="high" @click="openModal" />
             </section>
             <section class="text-center flex flex-col lg:text-left" aria-label="About Alvinsa Isnanda Putra">
-                <h1 class="text-4xl lg:text-8xl font-bold tracking-tighter">Alvinsa Isnanda Putra</h1>
-                <h2 class="text-2xl lg:text-4xl mt-2 font-bold tracking-tighter">DevSecOps, Infrastructure &amp; Network Engineer</h2>
+                <h1 class="text-4xl lg:text-8xl xl:text-[6.5rem] leading-none font-bold tracking-tighter">Alvinsa Isnanda Putra</h1>
+                <h2 class="text-2xl lg:text-4xl mt-3 font-bold tracking-tighter">{{ t.role }}</h2>
                 <div class="flex flex-col">
                     <p
                         class="mt-12 absolute left-0 text-sm lg:text-base lg:relative w-full bottom-5 flex flex-col lg:flex-row items-center justify-between lg:gap-3 font-bold">
-                        <span>Want to know more about me?</span>
+                        <span>{{ t.ctaPrompt }}</span>
                         <span class="h-px grow bg-black dark:bg-white/40 hidden md:block" />
-                        <RouterLink to="/about" class="group" aria-label="Learn more about Alvinsa Isnanda Putra">
+                        <RouterLink to="/about" class="group" :aria-label="t.ctaLink">
                             <span class="relative">
-                                Learn more about me
+                                {{ t.ctaLink }}
                                 <span
                                     class="absolute left-0 bottom-0 h-full w-full max-w-0 backdrop-invert transition-all group-hover:max-w-full" />
                             </span>
@@ -51,18 +51,15 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({
-    title: 'Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer | MikroTik MTCNA & MTCTCE Certified',
-    description: 'Alvinsa Isnanda Putra, a DevSecOps, Infrastructure & Network Engineer specializing in MikroTik and cloud infrastructure with MTCNA and MTCTCE certifications.',
-    ogTitle: 'Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer | MikroTik Certified',
-    ogDescription: 'DevSecOps, Infrastructure & Network Engineer specializing in MikroTik and networking. MTCNA & MTCTCE certified professional based in Yogyakarta, Indonesia.',
-    ogImage: 'https://vinsa.id/og-image.png',
-})
+const { locale } = useLocale()
+const t = computed(() => siteTranslations[locale.value].home)
 
-useHead({
-    htmlAttrs: {
-        lang: 'en',
-    },
+useSeoMeta({
+    title: () => t.value.seoTitle,
+    description: () => t.value.seoDescription,
+    ogTitle: () => t.value.ogTitle,
+    ogDescription: () => t.value.ogDescription,
+    ogImage: 'https://vinsa.id/og-image.png',
 })
 
 const isModalOpen = ref(false)

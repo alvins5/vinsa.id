@@ -1,13 +1,13 @@
 <template>
-    <div class="p-6">
+    <div class="p-6 [@media(max-height:900px)]:py-3 [@media(max-height:900px)]:pb-12">
         <PageHeader 
-            title="Achievements" 
+            :title="t.title" 
         />
 
-        <div class="mb-16">
+        <div class="mb-16 [@media(max-height:900px)]:mb-4">
             <div class="flex flex-wrap justify-center gap-6 items-stretch">
                 <ImageCard
-                    v-for="achievement in achievements" 
+                    v-for="achievement in t.items" 
                     :key="achievement.id"
                     :item="achievement"
                 />
@@ -17,37 +17,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
+
+const { locale } = useLocale()
+const t = computed(() => siteTranslations[locale.value].achievements)
 
 useSeoMeta({
-    title: 'Achievements - Alvinsa Isnanda Putra',
-    description: '3rd Place MikroTik Networking Olympiad 2025, 3rd Place LKS Cloud Computing DIY Province 2024. Explore professional achievements and milestones of Alvinsa Isnanda Putra.',
-    ogTitle: 'Achievements - Alvinsa Isnanda Putra',
-    ogDescription: 'Competition wins and professional milestones including 3rd Place MikroTik Networking Olympiad and LKS Cloud Computing achievements.',
+    title: () => t.value.seoTitle,
+    description: () => t.value.seoDescription,
+    ogTitle: () => t.value.ogTitle,
+    ogDescription: () => t.value.ogDescription,
     ogImage: '/og-image.png',
 })
-
-const achievements = ref([
-    {
-        id: 1,
-        title: "3rd Place in the 2025 MikroTik Networking Olympiad",
-        // description: "",
-        date: "2025",
-        image: "https://ik.imagekit.io/vinsa/OJM25.jpg",
-    },
-    {
-        id: 2,
-        title: "3rd Place in the 2025 DIY Province Cloud Computing LKS",
-        // description: "",
-        date: "2025",
-        image: "https://ik.imagekit.io/vinsa/LKSCCDIY25.jpeg",
-    },
-    {
-        id: 3,
-        title: "3rd Place in the 2026 DIY Province ITNSA LKS",
-        // description: "",
-        date: "2026",
-        image: "https://ik.imagekit.io/vinsa/LKSITNSADIY2026.jpeg",
-    },
-])
 </script>

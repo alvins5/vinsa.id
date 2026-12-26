@@ -9,18 +9,18 @@
             {{ error?.status }}
           </h1>
           <p class="text-2xl lg:text-4xl font-bold">
-            {{ error?.status === 404 ? 'Page Not Found' : 'Something Went Wrong' }}
+            {{ error?.status === 404 ? errorCopy.notFoundTitle : errorCopy.genericTitle }}
           </p>
           <p class="text-lg text-neutral-500 max-w-xl">
             {{ error?.status === 404
-              ? 'The page you are looking for does not exist or has been moved.'
-              : error?.message || 'An unexpected error occurred.'
+              ? errorCopy.notFoundDesc
+              : error?.message || errorCopy.genericDesc
             }}
           </p>
-          <button class="group text-xl font-bold cursor-pointer" aria-label="Go back to home page"
+          <button class="group text-xl font-bold cursor-pointer" :aria-label="errorCopy.backToHome"
             @click="handleGoHome">
             <span class="relative">
-              Back to Home
+              {{ errorCopy.backToHome }}
               <span
                 class="absolute left-0 bottom-0 h-full w-full max-w-0 backdrop-invert transition-all group-hover:max-w-full" />
             </span>
@@ -40,9 +40,12 @@ const props = defineProps<{
   error: NuxtError
 }>()
 
+const { locale } = useLocale()
+const errorCopy = computed(() => siteTranslations[locale.value].error)
+
 useSeoMeta({
-  title: `${props.error?.status || 404} - Rizky Fauzan Hanif`,
-  description: 'The page you are looking for does not exist.',
+  title: `${props.error?.status || 404} - Alvinsa Isnanda Putra`,
+  description: () => errorCopy.value.notFoundDesc,
 })
 
 const leaving = ref(false)

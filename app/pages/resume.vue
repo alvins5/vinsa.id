@@ -490,40 +490,15 @@ useSeoMeta({
     ogDescription: 'Professional resume of Alvinsa Isnanda Putra',
 })
 
-const route = useRoute()
-
-// Initialize language immediately from query or localStorage
-const getInitialLang = (): Language => {
-    if (process.client) {
-        // Check query parameter first
-        const queryLang = route.query.lang
-        if (queryLang && (queryLang === 'en' || queryLang === 'id')) {
-            localStorage.setItem('resume-language', queryLang as Language)
-            return queryLang as Language
-        }
-        // Fall back to localStorage
-        const savedLang = localStorage.getItem('resume-language')
-        if (savedLang && (savedLang === 'en' || savedLang === 'id')) {
-            return savedLang as Language
-        }
-    }
-    return 'id'
-}
-
-const currentLang: Ref<Language> = ref(getInitialLang())
+const { locale: currentLang, initLocale, toggleLocale: toggleLanguage } = useLocale()
 const isReady: Ref<boolean> = ref(false)
 
 onMounted(() => {
-    // Small delay to ensure proper initialization
+    initLocale()
     setTimeout(() => {
         isReady.value = true
     }, 0)
 })
-
-const toggleLanguage = (): void => {
-    currentLang.value = currentLang.value === 'en' ? 'id' : 'en'
-    localStorage.setItem('resume-language', currentLang.value)
-}
 
 const translations: Translations = {
     en: {

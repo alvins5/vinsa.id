@@ -2,10 +2,10 @@
   <div>
     <!-- Card -->
     <div 
-      class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 w-full md:w-80 lg:w-120 hover:shadow-lg transition-shadow h-full flex flex-col cursor-pointer"
+      class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 w-full md:w-80 lg:w-120 hover:shadow-lg transition-shadow h-auto overflow-visible flex flex-col cursor-pointer"
       @click="openModal"
     >
-      <div class="flex flex-col gap-4 h-full">
+      <div class="flex flex-col gap-4 h-auto">
         <div class="shrink-0">
           <NuxtImg
             :src="item.image" 
