@@ -4,7 +4,7 @@
             <!-- Left Arrow -->
             <button
 v-if="showArrows"
-                class="bg-black text-white p-3 rounded-lg hover:bg-gray-800 transition-colors shrink-0 flex items-center justify-center"
+                class="bg-black dark:bg-neutral-800 text-white p-3 rounded-lg hover:bg-gray-800 dark:hover:bg-neutral-700 transition-colors shrink-0 flex items-center justify-center"
                 @click="manualPrevSlide">
                 <Icon name="heroicons:chevron-left" size="20" />
             </button>
@@ -41,7 +41,7 @@ v-if="showCardNumber"
             <!-- Right Arrow -->
             <button
 v-if="showArrows"
-                class="bg-black text-white p-3 rounded-lg hover:bg-gray-800 transition-colors shrink-0 flex items-center justify-center"
+                class="bg-black dark:bg-neutral-800 text-white p-3 rounded-lg hover:bg-gray-800 dark:hover:bg-neutral-700 transition-colors shrink-0 flex items-center justify-center"
                 @click="manualNextSlide">
                 <Icon name="heroicons:chevron-right" size="20" />
             </button>
@@ -52,7 +52,7 @@ v-if="showArrows"
             <button
 v-for="(item, index) in items" :key="index" :class="[
                 'w-3 h-3 rounded-full transition-colors',
-                getActualSlideIndex() === index ? 'bg-black' : 'bg-gray-300'
+                getActualSlideIndex() === index ? 'bg-black dark:bg-white' : 'bg-gray-300 dark:bg-neutral-700'
             ]" @click="manualGoToSlide(index)" />
         </div>
 
@@ -71,7 +71,7 @@ v-if="isModalOpen && selectedItem"
                     </button>
 
                     <!-- Modal content -->
-                    <div class="bg-white rounded-2xl overflow-hidden max-w-4xl max-h-[90vh]">
+                    <div class="bg-white dark:bg-neutral-900 rounded-2xl overflow-hidden max-w-4xl max-h-[90vh]">
                         <!-- Modal slot for custom content -->
                         <slot name="modal" :item="selectedItem">
                             <!-- Default modal content -->
@@ -82,10 +82,10 @@ v-if="selectedItem.image" :src="selectedItem.image"
                             </div>
 
                             <div class="p-6">
-                                <div v-if="selectedItem.date" class="text-sm text-gray-500 mb-2">{{ selectedItem.date }}
+                                <div v-if="selectedItem.date" class="text-sm text-gray-500 dark:text-neutral-400 mb-2">{{ selectedItem.date }}
                                 </div>
                                 <h3 v-if="selectedItem.title" class="text-xl font-bold">{{ selectedItem.title }}</h3>
-                                <p v-if="selectedItem.description" class="text-gray-700 leading-relaxed text-md">{{
+                                <p v-if="selectedItem.description" class="text-gray-700 dark:text-neutral-300 leading-relaxed text-md">{{
                                     selectedItem.description }}</p>
                             </div>
                         </slot>
@@ -503,7 +503,7 @@ const achievements = ref([
             :slides-to-show="3"
         >
             <template #default="{ item }">
-                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                <div class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6">
                     <div class="flex flex-col gap-4">
                         <div>
                             <NuxtImg
@@ -512,9 +512,9 @@ const achievements = ref([
                                 class="w-full h-48 object-cover rounded-lg" />
                         </div>
                         <div>
-                            <div class="text-sm text-gray-500 mb-0.5">{{ item.date }}</div>
+                            <div class="text-sm text-gray-500 dark:text-neutral-400 mb-0.5">{{ item.date }}</div>
                             <h3 class="text-xl font-bold mb-1.5">{{ item.title }}</h3>
-                            <p class="text-gray-700 leading-relaxed text-md">{{ item.description }}</p>
+                            <p class="text-gray-700 dark:text-neutral-300 leading-relaxed text-md">{{ item.description }}</p>
                         </div>
                     </div>
                 </div>

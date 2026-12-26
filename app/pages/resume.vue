@@ -1,23 +1,36 @@
 <template>
+    <div class="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-neutral-100 transition-colors duration-200 print:bg-white print:text-black">
     <div class="max-w-3xl w-11/12 mx-auto transition-opacity duration-200"
         :class="{ 'opacity-0': !isReady, 'opacity-100': isReady }">
         <main class="py-4 print:text-black">
+            <!-- Top Navigation -->
+            <div class="mb-2 print:hidden">
+                <NuxtLink
+                    to="/"
+                    :aria-label="currentLang === 'en' ? 'Back to portfolio home' : 'Kembali ke beranda portofolio'"
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-black dark:text-neutral-300 dark:hover:text-white bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 px-3 py-1.5 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-white print:hidden"
+                >
+                    <Icon name="heroicons:arrow-left" class="text-base" aria-hidden="true" />
+                    <span>{{ currentLang === 'en' ? 'Back to Home' : 'Kembali ke Beranda' }}</span>
+                </NuxtLink>
+            </div>
+
             <!-- Header Section -->
             <section class="resume-header w-full mt-4 mb-4">
-                <h1 class="text-center text-3xl font-bold text-black">
+                <h1 class="text-center text-3xl font-bold text-black dark:text-white">
                     {{ t.personalInfo.name }}
                 </h1>
-                <h2 class="text-center text-lg text-gray-700 mt-1">
+                <h2 class="text-center text-lg text-gray-700 dark:text-neutral-300 mt-1">
                     {{ t.personalInfo.title }}
                 </h2>
-                <p class="text-center text-sm text-gray-600 mt-1">
+                <p class="text-center text-sm text-gray-600 dark:text-neutral-400 mt-1">
                     {{ t.personalInfo.location }}
                 </p>
                 <div class="flex items-center justify-center flex-wrap gap-5 mt-3">
                     <a v-for="contact in contactInfo" :key="contact.title" :href="contact.link"
                         :target="contact.title !== 'Email' ? '_blank' : undefined"
                         :rel="contact.title !== 'Email' ? 'noopener noreferrer' : undefined"
-                        class="underline hover:opacity-75 text-black font-semibold print:text-black">
+                        class="underline hover:opacity-75 text-black dark:text-neutral-100 font-semibold print:text-black">
                         {{ contact.title }}
                     </a>
                 </div>
@@ -26,35 +39,38 @@
             <div class="space-y-8">
                 <!-- About Me -->
                 <section>
-                    <div class="section-header flex items-center justify-between mb-4 pb-2.5 border-b-2 border-black">
-                        <h3 class="text-xl font-bold text-black">{{ t.sections.aboutMe }}</h3>
+                    <div class="section-header flex items-center justify-between mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200">
+                        <h3 class="text-xl font-bold text-black dark:text-white">{{ t.sections.aboutMe }}</h3>
                         <div class="flex items-center gap-2 print:hidden">
+                            <ThemeToggle />
                             <button
-                                class="inline-flex items-center justify-center cursor-pointer print:hidden px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
+                                class="inline-flex items-center justify-center cursor-pointer print:hidden px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors"
+                                aria-label="Toggle resume language"
                                 @click="toggleLanguage">
-                                <span class="text-sm font-medium text-black">{{ currentLang === 'en' ? 'ID' : 'EN'
+                                <span class="text-sm font-medium text-black dark:text-neutral-100">{{ currentLang === 'en' ? 'ID' : 'EN'
                                 }}</span>
                             </button>
                             <button
-                                class="inline-flex items-center justify-center cursor-pointer print:hidden px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-200 transition-colors"
+                                class="inline-flex items-center justify-center cursor-pointer print:hidden px-3 py-1 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 transition-colors"
+                                aria-label="Print resume"
                                 @click="printResume">
-                                <Icon name="heroicons:printer" class="text-black text-lg" />
+                                <Icon name="heroicons:printer" class="text-black dark:text-neutral-100 text-lg" />
                             </button>
                         </div>
                     </div>
                     <div>
-                        <p v-for="(paragraph, idx) in t.aboutMe" :key="idx" class="text-gray-800 mb-2">{{
+                        <p v-for="(paragraph, idx) in t.aboutMe" :key="idx" class="text-gray-800 dark:text-neutral-200 mb-2">{{
                             paragraph }}</p>
                     </div>
                 </section>
 
                 <!-- Soft Skills -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.softSkills }}
                     </h3>
                     <ul class="list-disc list-inside [&>li]:my-1">
-                        <li v-for="ability in t.keyAbilities" :key="ability" class="text-gray-800">
+                        <li v-for="ability in t.keyAbilities" :key="ability" class="text-gray-800 dark:text-neutral-200">
                             {{ ability }}
                         </li>
                     </ul>
@@ -62,11 +78,11 @@
 
                 <!-- Technical Skills -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.technicalSkills }}
                     </h3>
                     <ul class="list-disc list-inside [&>li]:my-1">
-                        <li v-for="skill in t.skills" :key="skill" class="text-gray-800">
+                        <li v-for="skill in t.skills" :key="skill" class="text-gray-800 dark:text-neutral-200">
                             {{ skill }}
                         </li>
                     </ul>
@@ -74,23 +90,23 @@
 
                 <!-- Education -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.education }}
                     </h3>
                     <div v-for="edu in t.education" :key="edu.institution" class="resume-item mb-4">
                         <div class="flex items-start justify-between mb-2.5">
-                            <h4 class="max-w-md font-semibold text-black">{{ edu.institution }}</h4>
-                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ edu.period }}</p>
+                            <h4 class="max-w-md font-semibold text-black dark:text-white">{{ edu.institution }}</h4>
+                            <p class="text-sm font-semibold text-gray-700 dark:text-neutral-300 shrink-0 whitespace-nowrap ml-4">{{ edu.period }}</p>
                         </div>
-                        <p v-if="edu.degree" class="text-gray-800 mb-1">{{ edu.degree }}</p>
-                        <p v-if="edu.gpa" class="text-gray-700 text-sm mb-1">{{ edu.gpa }}</p>
-                        <p v-if="edu.relevantCoursework" class="text-gray-700 text-sm mb-2">
+                        <p v-if="edu.degree" class="text-gray-800 dark:text-neutral-200 mb-1">{{ edu.degree }}</p>
+                        <p v-if="edu.gpa" class="text-gray-700 dark:text-neutral-300 text-sm mb-1">{{ edu.gpa }}</p>
+                        <p v-if="edu.relevantCoursework" class="text-gray-700 dark:text-neutral-300 text-sm mb-2">
                             <strong>Relevant Coursework: </strong>
                             {{ edu.relevantCoursework }}
                         </p>
-                        <p v-if="edu.grade" class="text-gray-700 text-sm mb-2">{{ edu.grade }}</p>
+                        <p v-if="edu.grade" class="text-gray-700 dark:text-neutral-300 text-sm mb-2">{{ edu.grade }}</p>
                         <ul v-if="edu.achievements" class="list-disc list-inside [&>li]:my-1">
-                            <li v-for="achievement in edu.achievements" :key="achievement" class="text-gray-800">
+                            <li v-for="achievement in edu.achievements" :key="achievement" class="text-gray-800 dark:text-neutral-200">
                                 {{ achievement }}
                             </li>
                         </ul>
@@ -99,20 +115,20 @@
 
                 <!-- Experience -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.experience }}
                     </h3>
                     <div v-for="exp in t.experience" :key="exp.company" class="resume-item mb-4">
                         <div class="flex items-start justify-between mb-2.5">
                             <div>
-                                <h4 class="font-semibold text-black">{{ exp.company }}</h4>
-                                <h6 class="text-gray-700">{{ exp.position }}</h6>
+                                <h4 class="font-semibold text-black dark:text-white">{{ exp.company }}</h4>
+                                <h6 class="text-gray-700 dark:text-neutral-300">{{ exp.position }}</h6>
                             </div>
-                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ exp.period }}</p>
+                            <p class="text-sm font-semibold text-gray-700 dark:text-neutral-300 shrink-0 whitespace-nowrap ml-4">{{ exp.period }}</p>
                         </div>
                         <ul class="list-disc list-inside [&>li]:my-1">
                             <li v-for="responsibility in exp.responsibilities" :key="responsibility"
-                                class="text-gray-800">
+                                class="text-gray-800 dark:text-neutral-200">
                                 {{ responsibility }}
                             </li>
                         </ul>
@@ -121,13 +137,13 @@
 
                 <!-- Projects -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.projects }}
                     </h3>
                     <div v-for="project in t.projects" :key="project.name" class="resume-item mb-6">
                         <div class="flex items-start justify-between mb-2">
                             <div>
-                                <h4 class="font-semibold text-black">
+                                <h4 class="font-semibold text-black dark:text-white">
                                     <a v-if="project.link" :href="project.link" target="_blank" class="hover:underline">
                                         {{ project.name }}
                                     </a>
@@ -135,37 +151,38 @@
                                         {{ project.name }}
                                     </span>
                                 </h4>
-                                <p class="text-sm text-gray-600">{{ project.technology }}</p>
+                                <p class="text-sm text-gray-600 dark:text-neutral-400">{{ project.technology }}</p>
                             </div>
-                            <p v-if="project.period" class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ project.period }}</p>
+                            <p v-if="project.period" class="text-sm font-semibold text-gray-700 dark:text-neutral-300 shrink-0 whitespace-nowrap ml-4">{{ project.period }}</p>
                         </div>
-                        <p class="text-gray-800">{{ project.description }}</p>
+                        <p class="text-gray-800 dark:text-neutral-200">{{ project.description }}</p>
                     </div>
                 </section>
 
                 <!-- Licenses & certifications -->
                 <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
+                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black dark:border-neutral-200 text-xl font-bold text-black dark:text-white">
                         {{ t.sections.certifications }}
                     </h3>
                     <div v-for="cert in t.certifications" :key="cert.name" class="resume-item mb-4">
                         <div class="flex items-start justify-between gap-4 mb-1">
-                            <h4 class="font-semibold text-black">
+                            <h4 class="font-semibold text-black dark:text-white">
                                 <a :href="cert.link" target="_blank" class="print:underline hover:underline">
                                     {{ cert.name }}
                                 </a>
                             </h4>
-                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap">{{ cert.date }}</p>
+                            <p class="text-sm font-semibold text-gray-700 dark:text-neutral-300 shrink-0 whitespace-nowrap">{{ cert.date }}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-x-2 text-sm text-gray-700">
+                        <div class="flex flex-wrap items-center gap-x-2 text-sm text-gray-700 dark:text-neutral-300">
                             <span>{{ cert.issuer }}</span>
-                            <span v-if="cert.credentialId" class="text-gray-400">•</span>
-                            <span v-if="cert.credentialId" class="text-gray-600 text-xs">Credential ID: {{ cert.credentialId }}</span>
+                            <span v-if="cert.credentialId" class="text-gray-400 dark:text-neutral-500">•</span>
+                            <span v-if="cert.credentialId" class="text-gray-600 dark:text-neutral-400 text-xs">Credential ID: {{ cert.credentialId }}</span>
                         </div>
                     </div>
                 </section>
             </div>
         </main>
+    </div>
     </div>
 </template>
 
@@ -206,10 +223,25 @@
     }
 
     body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
         font-size: 10.5pt !important;
         line-height: 1.25 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h6,
+    a {
+        color: #000000 !important;
+    }
+
+    .section-header {
+        border-color: #000000 !important;
     }
 
     .print\:hidden {

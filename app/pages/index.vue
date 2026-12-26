@@ -3,17 +3,17 @@
         <main class="h-full p-6 flex-col gap-8 lg:gap-24 flex lg:flex-row items-center justify-center">
             <section aria-label="Profile Photo of Alvinsa Isnanda Putra">
                 <NuxtImg src="/avatar.png"
-                    alt="Alvinsa Isnanda Putra - Network Engineer and MikroTik Certified Professional"
+                    alt="Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer and MikroTik Certified Professional"
                     class="object-cover w-75 lg:w-125 aspect-square rounded-2xl cursor-pointer" loading="eager" fetchpriority="high" @click="openModal" />
             </section>
             <section class="text-center flex flex-col lg:text-left" aria-label="About Alvinsa Isnanda Putra">
                 <h1 class="text-4xl lg:text-8xl font-bold tracking-tighter">Alvinsa Isnanda Putra</h1>
-                <h2 class="text-2xl lg:text-4xl mt-2 font-bold tracking-tighter">Network Engineer</h2>
+                <h2 class="text-2xl lg:text-4xl mt-2 font-bold tracking-tighter">DevSecOps, Infrastructure &amp; Network Engineer</h2>
                 <div class="flex flex-col">
                     <p
                         class="mt-12 absolute left-0 text-sm lg:text-base lg:relative w-full bottom-5 flex flex-col lg:flex-row items-center justify-between lg:gap-3 font-bold">
                         <span>Want to know more about me?</span>
-                        <span class="h-px grow bg-black hidden md:block" />
+                        <span class="h-px grow bg-black dark:bg-white/40 hidden md:block" />
                         <RouterLink to="/about" class="group" aria-label="Learn more about Alvinsa Isnanda Putra">
                             <span class="relative">
                                 Learn more about me
@@ -52,10 +52,10 @@
 
 <script setup lang="ts">
 useSeoMeta({
-    title: 'Alvinsa Isnanda Putra - Network Engineer | MikroTik MTCNA & MTCTCE Certified',
-    description: 'Alvinsa Isnanda Putra a passionate Network Engineer specializing in MikroTik, cloud engineering, with MTCNA and MTCTCE',
-    ogTitle: 'Alvinsa Isnanda Putra - Network Engineer | MikroTik Certified',
-    ogDescription: 'Network Engineer specializing in MikroTik and networking. MTCNA & MTCTCE certified professional based in Yogyakarta, Indonesia.',
+    title: 'Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer | MikroTik MTCNA & MTCTCE Certified',
+    description: 'Alvinsa Isnanda Putra, a DevSecOps, Infrastructure & Network Engineer specializing in MikroTik and cloud infrastructure with MTCNA and MTCTCE certifications.',
+    ogTitle: 'Alvinsa Isnanda Putra - DevSecOps, Infrastructure & Network Engineer | MikroTik Certified',
+    ogDescription: 'DevSecOps, Infrastructure & Network Engineer specializing in MikroTik and networking. MTCNA & MTCTCE certified professional based in Yogyakarta, Indonesia.',
     ogImage: 'https://vinsa.id/og-image.png',
 })
 

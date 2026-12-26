@@ -18,90 +18,90 @@
         <div class="flex flex-wrap justify-center gap-6 mb-12">
             <!-- Email -->
             <a href="mailto:contact@vinsa.site"
-                class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
+                class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
                 <div class="flex items-center space-x-4">
                     <div class="shrink-0">
                         <Icon name="heroicons:envelope" size="24"
-                            class="text-black/60 group-hover:text-black transition-colors" />
+                            class="text-black/60 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800">Email</h3>
-                        <p class="text-gray-600 text-sm">alvinsa.i.p@gmail.com</p>
+                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800 dark:text-neutral-100 dark:group-hover:text-white">Email</h3>
+                        <p class="text-gray-600 dark:text-neutral-400 text-sm">alvinsa.i.p@gmail.com</p>
                     </div>
                 </div>
             </a>
 
             <!-- LinkedIn -->
             <a href="https://www.linkedin.com/in/alvinsa-isnanda-putra" target="_blank" rel="noopener noreferrer"
-                class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
+                class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
                 <div class="flex items-center space-x-4">
                     <div class="shrink-0 relative">
                         <Icon name="simple-icons:linkedin" size="24"
-                            class="text-black/60 group-hover:text-black transition-colors" />
+                            class="text-black/60 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800">LinkedIn</h3>
-                        <p class="text-gray-600 text-sm">alvinsa isnanda putra</p>
+                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800 dark:text-neutral-100 dark:group-hover:text-white">LinkedIn</h3>
+                        <p class="text-gray-600 dark:text-neutral-400 text-sm">alvinsa isnanda putra</p>
                     </div>
                 </div>
             </a>
 
             <!-- Instagram -->
             <a href="https://instagram.com/kaedehara_vins" target="_blank" rel="noopener noreferrer"
-                class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
+                class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
                 <div class="flex items-center space-x-4">
                     <div class="shrink-0">
                         <Icon name="simple-icons:instagram" size="24"
-                            class="text-black/60 group-hover:text-black transition-colors" />
+                            class="text-black/60 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800">Instagram</h3>
-                        <p class="text-gray-600 text-sm">@kaedehara_vins</p>
+                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800 dark:text-neutral-100 dark:group-hover:text-white">Instagram</h3>
+                        <p class="text-gray-600 dark:text-neutral-400 text-sm">@kaedehara_vins</p>
                     </div>
                 </div>
             </a>
 
             <!-- Telegram -->
             <a href="https://t.me/vinsame" target="_blank" rel="noopener noreferrer"
-                class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
+                class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group w-full sm:w-80 flex items-center">
                 <div class="flex items-center space-x-4">
                     <div class="shrink-0">
                         <Icon name="simple-icons:telegram" size="24"
-                            class="text-black/60 group-hover:text-black transition-colors" />
+                            class="text-black/60 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800">Telegram</h3>
-                        <p class="text-gray-600 text-sm">@vinsame</p>
+                        <h3 class="text-lg font-bold text-black group-hover:text-gray-800 dark:text-neutral-100 dark:group-hover:text-white">Telegram</h3>
+                        <p class="text-gray-600 dark:text-neutral-400 text-sm">@vinsame</p>
                     </div>
                 </div>
             </a>
 
             <!-- Discord -->
-            <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group cursor-pointer w-full sm:w-80 relative"
+            <div class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-all duration-300 group cursor-pointer w-full sm:w-80 relative"
                 @click="copyDiscord">
                 <div class="flex items-center space-x-4">
                     <div class="shrink-0 relative">
                         <Icon name="simple-icons:discord" size="24"
-                            class="text-black/60 group-hover:text-black transition-colors" />
+                            class="text-black/60 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white transition-colors" />
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center space-x-2">
-                            <h3 class="text-lg font-bold text-black group-hover:text-gray-800">Discord</h3>
+                            <h3 class="text-lg font-bold text-black group-hover:text-gray-800 dark:text-neutral-100 dark:group-hover:text-white">Discord</h3>
                             <span v-if="!isLoadingStatus" :class="getDiscordStatusBadgeClasses(discordStatus)">
                                 {{ getStatusText(discordStatus) }}
                             </span>
                         </div>
-                        <p class="text-gray-600 text-sm font-mono">{{ DISCORD_USERNAME }}</p>
+                        <p class="text-gray-600 dark:text-neutral-400 text-sm font-mono">{{ DISCORD_USERNAME }}</p>
                     </div>
                 </div>
 
                 <!-- Discord Activity Tooltip -->
                 <div v-if="discordActivities.length > 0 && !isLoadingStatus"
-                    class="absolute left-0 top-full mt-2 w-full bg-white border border-gray-200 text-black text-xs rounded-lg p-3 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                    class="absolute left-0 top-full mt-2 w-full bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 text-black dark:text-neutral-100 text-xs rounded-lg p-3 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
                     <div class="space-y-2">
                         <div v-for="activity in discordActivities" :key="activity.id">
-                            <p class="font-medium text-black">{{ formatActivity(activity) }}</p>
-                            <p v-if="activity.timestamps?.start" class="text-gray-500 text-xs mt-1">
+                            <p class="font-medium text-black dark:text-white">{{ formatActivity(activity) }}</p>
+                            <p v-if="activity.timestamps?.start" class="text-gray-500 dark:text-neutral-400 text-xs mt-1">
                                 {{ getElapsedTime(activity.timestamps.start) }} elapsed
                             </p>
                         </div>

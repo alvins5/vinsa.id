@@ -1,9 +1,9 @@
 <template>
     <div class="flex items-center h-full">
-        <button class="cursor-pointer text-black flex items-center h-full w-full justify-center"
+        <button class="cursor-pointer text-black dark:text-neutral-100 flex items-center h-full w-full justify-center"
             aria-label="Open navigation menu" :aria-expanded="isOpen" aria-controls="sidebar-panel" @click="handleOpen">
             <Icon name="heroicons-outline:menu-alt-2" size="24"
-                class="text-black/60 hover:text-black transition duration-200" />
+                class="text-black/60 hover:text-black dark:text-neutral-400 dark:hover:text-white transition duration-200" />
         </button>
 
         <div v-show="isOpen" ref="backdrop" class="fixed inset-0 w-full h-full bg-white/10 backdrop-blur-sm z-30"
