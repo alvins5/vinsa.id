@@ -40,7 +40,7 @@
                         </button>
 
                         <!-- Modal image -->
-                        <NuxtImg src="https://assets.vinsa.site/avatar-with-bg.webp"
+                        <NuxtImg src="https://assets.vinsa.id/avatar-with-bg.webp"
                             class="max-w-full max-h-[90vh] object-contain rounded-2xl" alt="Alvinsa Isnanda Putra - Full size"
                             @click.stop />
                     </div>
@@ -56,7 +56,7 @@ useSeoMeta({
     description: 'Alvinsa Isnanda Putra a passionate Network Engineer specializing in MikroTik, cloud engineering, with MTCNA and MTCTCE',
     ogTitle: 'Alvinsa Isnanda Putra - Network Engineer | MikroTik Certified',
     ogDescription: 'Network Engineer specializing in MikroTik and networking. MTCNA & MTCTCE certified professional based in Yogyakarta, Indonesia.',
-    ogImage: 'https://vinsa.site/og-image.png',
+    ogImage: 'https://vinsa.id/og-image.png',
 })
 
 useHead({

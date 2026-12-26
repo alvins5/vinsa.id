@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://vinsa.site/sitemap.xml
+Sitemap: https://vinsa.id/sitemap.xml

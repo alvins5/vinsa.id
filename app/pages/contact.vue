@@ -121,7 +121,7 @@ useSeoMeta({
     description: 'Get in touch with Alvinsa Isnanda Putra via email, LinkedIn, Instagram, Discord, or Telegram. Network Engineer available for opportunities and collaborations.',
     ogTitle: 'Contact - Alvinsa Isnanda Putra',
     ogDescription: 'Connect with Alvinsa Isnanda Putra - Network Engineer. Available via email, LinkedIn, Instagram, Discord, and Telegram.',
-    ogImage: 'https://vinsa.site/og-image.png',
+    ogImage: 'https://vinsa.id/og-image.png',
 })
 
 // Toast state

@@ -54,7 +54,7 @@ useSeoMeta({
     description: 'Learn about Alvinsa Isnanda Putra, a passionate Network Engineer specializing in MikroTik, cloud engineering, with MTCNA and MTCTCE',
     ogTitle: 'About - Alvinsa Isnanda Putra',
     ogDescription: 'Network & System Administrator based in Yogyakarta. Specialized in MikroTik (MTCNA, MTCTCE), Linux Servers, Docker, and Cloud Infrastructure.',
-    ogImage: 'https://vinsa.site/og-image.png',
+    ogImage: 'https://vinsa.id/og-image.png',
 })
 
 const isModalOpen = ref(false)

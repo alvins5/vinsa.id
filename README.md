@@ -1,10 +1,10 @@
-# vinsa.site
+# vinsa.id
 
 Personal website of Alvinsa Isnanda Putra
 
 ## 🌐 Live Site
 
-Visit: **[vinsa.site](https://vinsa.site)**
+Visit: **[vinsa.id](https://vinsa.id)**
 
 ## ✨ Features
 
@@ -112,7 +112,7 @@ When deploying to Cloudflare Pages, add your Supabase credentials as secrets via
 ## 📁 Project Structure
 
 ```
-vinsa.site/
+vinsa.id/
 ├── app/
 │   ├── assets/css/          # Global styles
 │   ├── components/          # Reusable Vue components

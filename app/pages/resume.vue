@@ -3,7 +3,7 @@
         :class="{ 'opacity-0': !isReady, 'opacity-100': isReady }">
         <main class="py-4 print:text-black">
             <!-- Header Section -->
-            <section class="w-full mt-4 mb-4">
+            <section class="resume-header w-full mt-4 mb-4">
                 <h1 class="text-center text-3xl font-bold text-black">
                     {{ t.personalInfo.name }}
                 </h1>
@@ -13,12 +13,12 @@
                 <p class="text-center text-sm text-gray-600 mt-1">
                     {{ t.personalInfo.location }}
                 </p>
-                <div class="space-x-4 text-center mt-3">
-                    <a v-for="navLink in navigationLinks" :key="navLink.title" :href="navLink.link"
-                        :target="navLink.title !== 'Email' ? '_blank' : undefined"
-                        :rel="navLink.title !== 'Email' ? 'noopener noreferrer' : undefined"
-                        class="relative inline-flex items-center print:underline hover:underline text-black font-semibold hover:after:w-full print:text-black">
-                        {{ navLink.title }}
+                <div class="flex items-center justify-center flex-wrap gap-5 mt-3">
+                    <a v-for="contact in contactInfo" :key="contact.title" :href="contact.link"
+                        :target="contact.title !== 'Email' ? '_blank' : undefined"
+                        :rel="contact.title !== 'Email' ? 'noopener noreferrer' : undefined"
+                        class="underline hover:opacity-75 text-black font-semibold print:text-black">
+                        {{ contact.title }}
                     </a>
                 </div>
             </section>
@@ -77,7 +77,7 @@
                     <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.education }}
                     </h3>
-                    <div v-for="edu in t.education" :key="edu.institution" class="mb-4">
+                    <div v-for="edu in t.education" :key="edu.institution" class="resume-item mb-4">
                         <div class="flex items-start justify-between mb-2.5">
                             <h4 class="max-w-md font-semibold text-black">{{ edu.institution }}</h4>
                             <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ edu.period }}</p>
@@ -102,7 +102,7 @@
                     <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.experience }}
                     </h3>
-                    <div v-for="exp in t.experience" :key="exp.company" class="mb-4">
+                    <div v-for="exp in t.experience" :key="exp.company" class="resume-item mb-4">
                         <div class="flex items-start justify-between mb-2.5">
                             <div>
                                 <h4 class="font-semibold text-black">{{ exp.company }}</h4>
@@ -124,7 +124,7 @@
                     <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.projects }}
                     </h3>
-                    <div v-for="project in t.projects" :key="project.name" class="mb-6">
+                    <div v-for="project in t.projects" :key="project.name" class="resume-item mb-6">
                         <div class="flex items-start justify-between mb-2">
                             <div>
                                 <h4 class="font-semibold text-black">
@@ -137,7 +137,7 @@
                                 </h4>
                                 <p class="text-sm text-gray-600">{{ project.technology }}</p>
                             </div>
-                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ project.period }}</p>
+                            <p v-if="project.period" class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap ml-4">{{ project.period }}</p>
                         </div>
                         <p class="text-gray-800">{{ project.description }}</p>
                     </div>
@@ -148,36 +148,21 @@
                     <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
                         {{ t.sections.certifications }}
                     </h3>
-                    <div v-for="cert in t.certifications" :key="cert.name" class="mb-4">
-                        <div class="flex items-start justify-between mb-1">
+                    <div v-for="cert in t.certifications" :key="cert.name" class="resume-item mb-4">
+                        <div class="flex items-start justify-between gap-4 mb-1">
                             <h4 class="font-semibold text-black">
                                 <a :href="cert.link" target="_blank" class="print:underline hover:underline">
                                     {{ cert.name }}
                                 </a>
                             </h4>
-                            <p class="text-sm text-gray-600 shrink-0 whitespace-nowrap ml-4">{{ cert.date }}</p>
+                            <p class="text-sm font-semibold text-gray-700 shrink-0 whitespace-nowrap">{{ cert.date }}</p>
                         </div>
-                        <p class="text-gray-700 text-sm">{{ cert.issuer }}</p>
-                        <p v-if="cert.credentialId" class="text-gray-600 text-xs">Credential ID: {{ cert.credentialId }}
-                        </p>
+                        <div class="flex flex-wrap items-center gap-x-2 text-sm text-gray-700">
+                            <span>{{ cert.issuer }}</span>
+                            <span v-if="cert.credentialId" class="text-gray-400">•</span>
+                            <span v-if="cert.credentialId" class="text-gray-600 text-xs">Credential ID: {{ cert.credentialId }}</span>
+                        </div>
                     </div>
-                </section>
-
-                <!-- Contact -->
-                <section>
-                    <h3 class="section-header mb-4 pb-2.5 border-b-2 border-black text-xl font-bold text-black">
-                        {{ t.sections.contact }}
-                    </h3>
-                    <ul>
-                        <li v-for="contact in contactInfo" :key="contact.title"
-                            class="mt-2.5 text-gray-800 not-first-of-type:mt-2.5">
-                            <strong>{{ contact.title }}: </strong>
-                            <a :href="contact.link" class="hover:underline print:underline text-black" target="_blank"
-                                rel="noopener noreferrer">
-                                {{ contact.displayText || contact.link.replace(/^mailto:|^https?:\/\/|^tel:/, '') }}
-                            </a>
-                        </li>
-                    </ul>
                 </section>
             </div>
         </main>
@@ -189,6 +174,30 @@
     @page {
         size: A4 portrait !important;
         margin: 0.4in 0.5in !important;
+
+        @top-left {
+            content: none;
+        }
+
+        @top-center {
+            content: none;
+        }
+
+        @top-right {
+            content: none;
+        }
+
+        @bottom-left {
+            content: none;
+        }
+
+        @bottom-center {
+            content: none;
+        }
+
+        @bottom-right {
+            content: none;
+        }
     }
 
     * {
@@ -217,9 +226,13 @@
 
     /* Ensure proper page breaks */
     section {
+        margin-bottom: 1.25rem !important;
+    }
+
+    .resume-header,
+    .resume-item {
         break-inside: avoid;
         page-break-inside: avoid;
-        margin-bottom: 1.25rem !important;
     }
 
     /* Prevent orphaned lines */
@@ -375,7 +388,7 @@ interface Sections {
 interface Project {
     name: string
     technology: string
-    period: string
+    period?: string
     description: string
     link?: string
 }
@@ -422,11 +435,6 @@ interface Translations {
     id: Translation
 }
 
-interface NavigationLink {
-    title: string
-    link: string
-}
-
 interface ContactInfo {
     title: string
     link: string
@@ -437,6 +445,10 @@ type Language = 'en' | 'id'
 
 definePageMeta({
     layout: 'blank',
+})
+
+useHead({
+    titleTemplate: '%s',
 })
 
 useSeoMeta({
@@ -485,7 +497,7 @@ const translations: Translations = {
     en: {
         personalInfo: {
             name: 'Alvinsa Isnanda Putra',
-            title: 'Network Engineer',
+            title: 'DevSecOps, Infrastructure & Network Engineer',
             location: 'Sleman, Yogyakarta, Indonesia',
         },
         sections: {
@@ -499,23 +511,41 @@ const translations: Translations = {
             contact: 'Contact',
         },
         aboutMe: [
-            "I am Alvinsa Isnanda Putra, a tech enthusiast based in Sleman, Yogyakarta, with a passion for system administration, networking, DevOps, and cloud computing. I am a student of Information Systems, Networking, and Applications at SMKN 2 Depok Sleman.",
-            "I have obtained the MikroTik Certified Network Associate (MTCNA) and MikroTik Certified Traffic Control Engineer (MTCTCE) certifications, and I have won several competitions in sysadmin, networking, and cloud computing.",
+            "I am Alvinsa Isnanda Putra, an Information Systems, Networking, and Applications student at SMKN 2 Depok Sleman based in Sleman, Yogyakarta, focusing on DevSecOps, Infrastructure, and Network Engineering.",
+            "I hold MikroTik Certified Network Associate (MTCNA) and MikroTik Certified Traffic Control Engineer (MTCTCE) certifications, and have won competitions in cloud computing, MikroTik networking, and IT network system administration (LKS & OJM).",
         ],
         skills: [
-            'MikroTik RouterOS - routing, firewall, hotspot, and traffic control configuration',
-            'SysAdmin - service configuration and server administration',
-            'Virtualization - Proxmox and VirtualBox',
-            'Containerization - Docker',
-            'Automation - Ansible',
-            'CI/CD - GitHub Actions',
+            'Networking & Routing - MikroTik RouterOS (routing, firewall, hotspot, traffic control, VLAN, DHCP troubleshooting)',
+            'Linux & Virtualization - Linux server administration, Proxmox VE (VM & LXC)',
+            'Infrastructure as Code & Automation - Terraform, Ansible',
+            'CI/CD & Containerization - GitLab CI/CD, GitHub Actions, Docker',
+            'Monitoring & Web Stack - Prometheus, Grafana, Nginx Proxy, Laravel, Vue.js',
+            'Security & Hardening - Reconnaissance, vulnerability scanning (SAST/DAST), web server hardening',
         ],
         projects: [
             {
+                name: 'Classroom Virtualization Lab (Infrastructure Project)',
+                technology: 'Proxmox VE, MikroTik CHR, Nginx Proxy, Prometheus, Grafana, Terraform, Ansible',
+                period: 'Januari 2025 - Januari 2027',
+                description: 'Lead Architect Designed and deployed a classroom virtualization lab using Proxmox VE and MikroTik, running 36 LXC and VM instances provisioned with Terraform and automated with Ansible.'
+            },
+            {
                 name: 'Network Infrastructure SMKN 2 Depok Sleman',
                 technology: 'MikroTik RouterOS, Cambium, Ruijie, Firewall, Linux Server, Virtualization, Fiber Optics, VPN, Monitoring Tools',
-                period: '2024-Present',
-                description: 'Monitoring, troubleshooting, and maintenance of school network infrastructure.'
+                period: 'April 2024 - Mei 2027',
+                description: 'Monitored, troubleshot, and maintained school network infrastructure to ensure reliable daily campus connectivity.'
+            },
+            {
+                name: 'E-Commerce Web App (Laravel & Vue)',
+                technology: 'Laravel, Vue.js, TypeScript, Tailwind CSS, Pinia, Axios, Xendit Webhook',
+                period: 'January 2026 - May 2026',
+                description: 'Built a full-stack e-commerce web app with a Laravel RESTful API (7-table relational schema, Form Request validation, Xendit webhook updating orders from pending to paid) and a responsive Vue.js + TypeScript + Tailwind CSS frontend (composables, Vue Router auth guards, Axios + import.meta.env, Pinia Bearer token management), verified through end-to-end UAT/QA.'
+            },
+            {
+                name: 'Smart Hydroponic System (IoT & Wick Method)',
+                technology: 'MQTT, MIT App Inventor, Water Level Sensor, DHT Sensor, Water Pump, Relay, Wick Method',
+                period: 'September 2024 - April 2026',
+                description: 'Developed a wick-based smart hydroponic system as a PKK subject learning media, integrating water level and DHT sensors, water pump, and relay over MQTT with an MIT App Inventor mobile app for real-time monitoring and remote pump control.'
             }
         ],
         keyAbilities: [
@@ -543,12 +573,10 @@ const translations: Translations = {
                 position: 'DevSecOps Intern',
                 period: 'July 2026 - Present',
                 responsibilities: [
-                    'Built CI/CD pipelines for cross-server Git repository synchronization, automated deployments to dev environments (web applications and ERP systems), failure alert integration to the team notification platform, and initiated security scanning (SAST/DAST) integration.',
-                    'Provisioned, configured, and maintained dev and production servers for web applications and enterprise services (web server, PHP runtime, and database), including server migrations across cloud environments and data centers.',
-                    'Handled repository synchronization and Transfer of Knowledge (ToK) for ERP systems and enterprise applications, including fixing file upload bugs in the leave module.',
-                    'Conducted reconnaissance and vulnerability assessments using web application and network vulnerability scanning tools, and prepared OWASP Top 10 (Vulnerable and Outdated Components) mitigation recommendations and web component hardening.',
-                    'Performed web infrastructure hardening and patching, including tuning the web server during security scans, investigating malware entry points on web applications, and mitigating critical vulnerabilities through web server upgrades and request-handling analysis.',
-                    'Managed and troubleshot the mail server (company branding customization, centralized LDAP authentication testing to virtualization servers, and firewall access restrictions for internal IPs), fixed log visualizations in the monitoring system, and researched UI-based open-source WAFs and notification integrations.'
+                    'Built CI/CD pipelines for cross-server Git synchronization, automated deployments to dev environments (web applications and ERP systems), team failure alerts, and initiated SAST/DAST security scanning.',
+                    'Provisioned, configured, and maintained dev/production servers (web server, PHP runtime, and database) and executed server migrations across cloud environments and data centers.',
+                    'Conducted reconnaissance and web/network vulnerability scanning, prepared OWASP Top 10 (Vulnerable and Outdated Components) mitigation recommendations, tuned web servers, investigated malware, and patched critical vulnerabilities.',
+                    'Administered and troubleshot the mail server (branding customization, LDAP authentication testing to virtualization servers, and internal IP firewall restrictions) and fixed log visualizations in the monitoring system.'
                 ]
             },
             {
@@ -556,20 +584,20 @@ const translations: Translations = {
                 position: 'Network Operations Center (Volunteer)',
                 period: 'April 2025 - Present',
                 responsibilities: [
-                    'Monitoring and maintaining network infrastructure.',
-                    'Troubleshooting connectivity and performance issues.',
-                    'Configuring MikroTik network devices.',
-                    'Documenting configurations and maintenance procedures.'
+                    'Monitored and maintained campus network infrastructure to sustain stable day-to-day connectivity.',
+                    'Troubleshot connectivity bottlenecks and network performance degradation across school segments.',
+                    'Configured and tuned MikroTik network devices (routing, firewall, and traffic control) to support campus operations.',
+                    'Documented network configurations and maintenance procedures to standardize team troubleshooting.'
                 ]
             },
             {
                 company: 'PT Solusi Karya Technology Indonesia (SKTECH)',
-                position: 'DevOps Engineer (Part-time)',
+                position: 'Infrastructure / DevOps Engineer (Part-time)',
                 period: 'April 2025 - Present',
                 responsibilities: [
-                    'Implementing CI/CD pipelines using GitLab.',
-                    'Collaborating with development teams to optimize deployment processes.',
-                    'Conducting load testing using k6.'
+                    'Deployed web applications via GitLab CI/CD pipelines, conducted load testing with k6, and executed cloud-to-on-premise infrastructure migrations.',
+                    'Prepared and configured on-premise Proxmox VE nodes along with provisioning Linux VMs inside them as automated deployment targets via GitLab CI/CD.',
+                    'Troubleshot on-premise network issues involving DHCP IP shifts across subnets (identifying 3 active DHCP servers in the same broadcast domain/segment), including rogue DHCP isolation, VLAN segmentation, and IP lease stability verification.'
                 ]
             }
         ],
@@ -593,7 +621,7 @@ const translations: Translations = {
     id: {
         personalInfo: {
             name: 'Alvinsa Isnanda Putra',
-            title: 'Network Engineer',
+            title: 'DevSecOps, Infrastructure & Network Engineer',
             location: 'Sleman, Yogyakarta, Indonesia',
         },
         sections: {
@@ -607,23 +635,41 @@ const translations: Translations = {
             contact: 'Kontak',
         },
         aboutMe: [
-            "Saya Alvinsa Isnanda Putra, seorang tech enthusiast yang memiliki minat pada system administrator, networking, DevOps, dan cloud computing berbasis di Sleman, Yogyakarta. Saya siswa program studi Sistem Informasi Jaringan dan Aplikasi di SMKN 2 Depok Sleman.",
-            "Saya telah memperoleh MikroTik Certified Network Associate (MTCNA), Mikrotik Certified Traffic Control Engineer (MTCTCE) dan memenangkan lomba sysadmin, networking, dan cloud computing.",
+            "Saya Alvinsa Isnanda Putra, siswa program studi Sistem Informasi Jaringan dan Aplikasi di SMKN 2 Depok Sleman yang berbasis di Sleman, Yogyakarta, dengan fokus pada DevSecOps, Infrastructure, dan Network Engineering.",
+            "Saya telah memperoleh sertifikasi MikroTik Certified Network Associate (MTCNA) dan MikroTik Certified Traffic Control Engineer (MTCTCE), serta meraih prestasi pada kompetisi cloud computing, jaringan MikroTik, dan IT network system administration (LKS & OJM).",
         ],
         skills: [
-            'Mikrotik RouterOS - konfigurasi routing, firewall, hotspot, dan traffic control',
-            'SysAdmin - konfigurasi layanan dan administrator server',
-            'Virtualisasi - Proxmox dan virtualbox',
-            'Kontainerisasi - docker',
-            'Automasi - ansible',
-            'CI/CD - Github Actions',
+            'Jaringan & Routing - MikroTik RouterOS (routing, firewall, hotspot, traffic control, VLAN, troubleshooting DHCP)',
+            'Linux & Virtualisasi - Administrasi server Linux, Proxmox VE (VM & LXC)',
+            'Infrastructure as Code & Otomasi - Terraform, Ansible',
+            'CI/CD & Kontainerisasi - GitLab CI/CD, GitHub Actions, Docker',
+            'Monitoring & Web Stack - Prometheus, Grafana, Nginx Proxy, Laravel, Vue.js',
+            'Keamanan & Hardening - Reconnaissance, vulnerability scanning (SAST/DAST), hardening web server',
         ],
         projects: [
             {
+                name: 'Lab Virtualisasi Kelas (Proyek Infrastruktur)',
+                technology: 'Proxmox VE, MikroTik CHR, Nginx Proxy, Prometheus, Grafana, Terraform, Ansible',
+                period: 'Januari 2025 - Januari 2027',
+                description: 'Lead Architect Merancang dan men-deploy lab virtualisasi kelas dengan Proxmox VE dan MikroTik, menjalankan 36 instance LXC dan VM menggunakan provisioning Terraform, serta melakukan otomasi menggunakan Ansible.'
+            },
+            {
                 name: 'Infrastruktur Jaringan SMKN 2 Depok Sleman',
                 technology: 'MikroTik RouterOS, Cambium, Ruijie, Firewall, Linux Server, Virtualisasi, Fiber Optik, VPN, Alat Monitoring',
-                period: '2024 - Sekarang',
-                description: 'Monitoring, troubleshooting, dan pemeliharaan infrastruktur jaringan sekolah.'
+                period: 'April 2024 - Mei 2027',
+                description: 'Melakukan monitoring, troubleshooting, dan pemeliharaan infrastruktur jaringan sekolah untuk menjaga keandalan konektivitas harian.'
+            },
+            {
+                name: 'Web App E-Commerce (Laravel & Vue)',
+                technology: 'Laravel, Vue.js, TypeScript, Tailwind CSS, Pinia, Axios, Xendit Webhook',
+                period: 'Januari 2026 - Mei 2026',
+                description: 'Membangun aplikasi web e-commerce full-stack dengan RESTful API Laravel (skema relasional 7 tabel, validasi input Form Request, webhook Xendit untuk pembaruan status pesanan pending ke paid) dan frontend responsif Vue.js + TypeScript + Tailwind CSS (composables, route guard Vue Router, Axios + import.meta.env, pengelolaan Bearer token Pinia), terverifikasi melalui UAT dan QA end-to-end.'
+            },
+            {
+                name: 'Sistem Hidroponik Pintar (IoT & Metode Wick)',
+                technology: 'MQTT, MIT App Inventor, Sensor Ketinggian Air, DHT, Pompa, Relay, Metode Wick',
+                period: 'September 2024 - April 2026',
+                description: 'Mengembangkan sistem hidroponik pintar berbasis metode wick sebagai media pembelajaran mapel PKK, mengintegrasikan sensor ketinggian air, sensor DHT, pompa, dan relay melalui protokol MQTT serta aplikasi mobile MIT App Inventor untuk monitoring real-time dan kontrol pompa jarak jauh.'
             }
         ],
         keyAbilities: [
@@ -651,12 +697,10 @@ const translations: Translations = {
                 position: 'DevSecOps Intern',
                 period: 'Juli 2026 - Sekarang',
                 responsibilities: [
-                    'Membangun pipeline CI/CD untuk sinkronisasi repository Git antar-server, deployment otomatis ke environment dev (aplikasi web dan sistem ERP), integrasi notifikasi kegagalan ke platform notifikasi tim, serta menginisiasi integrasi pemindaian keamanan (SAST/DAST) pada pipeline.',
-                    'Menyiapkan, mengonfigurasi, dan memelihara server dev maupun production untuk aplikasi web dan layanan perusahaan (web server, runtime PHP, dan database), termasuk migrasi server antar-lingkungan cloud dan pusat data.',
-                    'Melakukan sinkronisasi repository dan Transfer of Knowledge (ToK) pada proyek sistem ERP dan aplikasi perusahaan, termasuk perbaikan bug unggah berkas pada fitur cuti.',
-                    'Melaksanakan reconnaissance dan vulnerability assessment menggunakan tools pemindaian kerentanan aplikasi web dan jaringan, serta menyusun rekomendasi mitigasi berbasis OWASP Top 10 (Vulnerable and Outdated Components) dan pengamanan komponen aplikasi web.',
-                    'Melakukan hardening dan patching infrastruktur web, meliputi tuning web server saat pemindaian keamanan, investigasi celah masuk malware pada aplikasi web, serta mitigasi kerentanan kritis melalui pembaruan web server dan analisis penanganan request.',
-                    'Mengelola dan melakukan troubleshooting mail server (penyesuaian branding perusahaan, pengujian autentikasi terpusat (LDAP) ke server virtualisasi, serta pembatasan akses LDAP melalui firewall untuk IP internal), memperbaiki visualisasi log pada sistem monitoring, serta meriset WAF open-source ber-UI dan integrasi notifikasi.'
+                    'Membangun pipeline CI/CD untuk sinkronisasi Git antar-server, auto-deploy ke environment dev (aplikasi web dan sistem ERP), integrasi notifikasi kegagalan ke tim, serta inisiasi pemindaian keamanan (SAST/DAST).',
+                    'Melakukan provisioning, konfigurasi, dan pemeliharaan server dev/production (web server, runtime PHP, dan database) serta migrasi server antar-cloud dan pusat data.',
+                    'Melaksanakan reconnaissance, vulnerability scanning web/jaringan, penyusunan rekomendasi mitigasi OWASP Top 10 (Vulnerable and Outdated Components), tuning web server, investigasi malware, serta patching kerentanan kritis.',
+                    'Mengelola dan melakukan troubleshooting mail server (penyesuaian branding, pengujian autentikasi LDAP ke server virtualisasi, dan pembatasan firewall IP internal) serta memperbaiki visualisasi log pada sistem monitoring.'
                 ]
             },
             {
@@ -664,20 +708,20 @@ const translations: Translations = {
                 position: 'Network Operations Center (Sukarelawan)',
                 period: 'April 2025 - Sekarang',
                 responsibilities: [
-                    'Monitoring dan pemeliharaan infrastruktur jaringan.',
-                    'Troubleshooting masalah konektivitas dan performa jaringan.',
-                    'Konfigurasi perangkat jaringan MikroTik',
-                    'Dokumentasi konfigurasi dan prosedur pemeliharaan.'
+                    'Melakukan monitoring dan pemeliharaan infrastruktur jaringan sekolah untuk menjaga stabilitas konektivitas harian.',
+                    'Menangani troubleshooting gangguan konektivitas dan penurunan performa jaringan di lingkungan sekolah.',
+                    'Mengonfigurasi perangkat jaringan MikroTik (routing, firewall, dan traffic control) untuk mendukung operasional jaringan.',
+                    'Menyusun dokumentasi konfigurasi dan prosedur pemeliharaan untuk menstandarkan penanganan gangguan tim.'
                 ]
             },
             {
                 company: 'PT Solusi Karya Technology Indonesia (SKTECH)',
-                position: 'DevOps Engineer (Paruh waktu)',
+                position: 'Infrastructure / DevOps Engineer (Paruh waktu)',
                 period: 'April 2025 - Sekarang',
                 responsibilities: [
-                    'Mengimplementasikan pipeline CI/CD menggunakan Gitlab.',
-                    'Berkolaborasi dengan tim pengembangan untuk mengoptimalkan proses deployment.',
-                    'Mengetes kekuatan website dengan menggunakan k6'
+                    'Men-deploy aplikasi web menggunakan pipeline GitLab CI/CD, melakukan load testing dengan k6, serta menangani migrasi infrastruktur dari cloud ke server on-premise.',
+                    'Menyiapkan dan mengonfigurasi node Proxmox VE on-premise beserta provisioning VM Linux di dalamnya sebagai target deployment otomatis melalui GitLab CI/CD.',
+                    'Melakukan troubleshooting jaringan on-premise terkait IP DHCP yang berpindah-pindah antar-subnet (teridentifikasi 3 DHCP server aktif dalam 1 domain/segmen yang sama), termasuk isolasi sumber DHCP rogue, segmentasi/VLAN, dan verifikasi stabilitas leasing IP.'
                 ]
             }
         ],
@@ -701,21 +745,6 @@ const translations: Translations = {
 }
 
 const t: ComputedRef<Translation> = computed(() => translations[currentLang.value])
-
-const navigationLinks: NavigationLink[] = [
-    {
-        title: 'Website',
-        link: 'https://vinsa.site'
-    },
-    {
-        title: 'Email',
-        link: 'alvinsa.i.p@gmail.com'
-    },
-    {
-        title: 'LinkedIn',
-        link: 'https://linkedin.com/in/alvinsa-isnanda-putra'
-    },
-]
 
 const contactInfo: ContactInfo[] = [
     {

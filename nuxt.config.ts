@@ -106,7 +106,7 @@ export default defineNuxtConfig({
   },
   robots: {
     allow: "/",
-    sitemap: "https://vinsa.site/sitemap.xml",
+    sitemap: "https://vinsa.id/sitemap.xml",
   },
   seo: {
     meta: {
@@ -117,10 +117,10 @@ export default defineNuxtConfig({
       ogSiteName: "Alvinsa Isnanda Putra",
       ogLocale: "en_US",
       ogType: "website",
-      ogUrl: "https://vinsa.site",
+      ogUrl: "https://vinsa.id",
       ogTitle: "Alvinsa Isnanda Putra - Network Engineer",
       ogDescription: "Network Engineer specializing in MikroTik, networking, and cybersecurity. MTCNA & MTCTCE certified professional based in Yogyakarta, Indonesia.",
-      ogImage: "https://vinsa.site/og-image.png",
+      ogImage: "https://vinsa.id/og-image.png",
       robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       keywords: "Alvinsa Isnanda Putra, Network Engineer, MikroTik, MTCNA, MTCTCE, IPv6, Networking, Cybersecurity, Indonesia, Yogyakarta, Cloud Engineer",
     },
@@ -134,8 +134,8 @@ export default defineNuxtConfig({
       description: "Network Engineer specializing in MikroTik, networking, and cybersecurity with MTCNA and MTCTCE certifications.",
       jobTitle: "Network Engineer",
       email: "alvinsa.i.p@gmail.com",
-      url: "https://vinsa.site",
-      image: "https://vinsa.site/avatar-with-bg.webp",
+      url: "https://vinsa.id",
+      image: "https://vinsa.id/avatar-with-bg.webp",
       sameAs: [
         "https://github.com/fzzzn",
         "https://linkedin.com/in/alvinsa-isnanda-putra",
