@@ -1,25 +1,25 @@
 <template>
-  <div>
+  <div class="h-full flex">
     <!-- Card -->
     <div 
-      class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-6 w-full md:w-80 lg:w-120 hover:shadow-lg transition-shadow h-auto overflow-visible flex flex-col cursor-pointer"
+      class="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-lg p-5 w-full hover:shadow-lg transition-shadow h-full flex flex-col cursor-pointer"
       @click="openModal"
     >
-      <div class="flex flex-col gap-4 h-auto">
-        <div class="shrink-0">
+      <div class="flex flex-col gap-3.5 flex-1">
+        <div class="shrink-0 overflow-hidden rounded-lg">
           <NuxtImg
             :src="item.image" 
             :alt="`${item.title} - ${item.description || 'Certificate or achievement image'}`"
-            class="w-full aspect-3/2 object-cover rounded-lg hover:opacity-90 transition-opacity"
+            class="w-full aspect-3/2 object-cover hover:opacity-90 transition-opacity"
             loading="lazy"
           />
         </div>
         <div class="flex flex-col flex-1">
-          <div class="flex justify-between items-center mb-2">
+          <div class="flex justify-between items-center mb-1.5">
             <span class="text-sm text-gray-500 dark:text-neutral-400">{{ item.date }}</span>
           </div>
-          <h3 class="text-xl font-bold mb-2">{{ item.title }}</h3>
-          <p class="text-gray-700 dark:text-neutral-300 leading-relaxed text-sm flex-1">{{ item.description }}</p>
+          <h3 class="text-lg xl:text-xl font-bold leading-snug mb-1.5">{{ formattedTitle }}</h3>
+          <p v-if="item.description" class="text-gray-700 dark:text-neutral-300 leading-relaxed text-sm mt-auto">{{ item.description }}</p>
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, type Ref } from 'vue'
+import { ref, computed, onMounted, onUnmounted, type Ref } from 'vue'
 
 interface Item {
   image: string
@@ -89,7 +89,11 @@ interface Props {
   item: Item
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+const formattedTitle = computed(() =>
+  props.item.title.replace(/\s+(\S+)$/, '\u00A0$1')
+)
 
 // Modal state
 const isModalOpen: Ref<boolean> = ref(false)

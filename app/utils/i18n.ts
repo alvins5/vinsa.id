@@ -142,13 +142,13 @@ export const siteTranslations: Record<SiteLocale, SiteTranslations> = {
         },
         {
           id: 2,
-          title: 'Juara 3 LKS Cloud Computing Provinsi DIY 2025',
+          title: 'Juara 3 LKS Cloud Computing DIY 2025',
           date: '2025',
           image: 'https://ik.imagekit.io/vinsa/LKSCCDIY25.jpeg',
         },
         {
           id: 3,
-          title: 'Juara 3 LKS ITNSA Provinsi DIY 2026',
+          title: 'Juara 3 LKS ITNSA DIY 2026',
           date: '2026',
           image: 'https://ik.imagekit.io/vinsa/LKSITNSADIY2026.jpeg',
         },
@@ -254,13 +254,13 @@ export const siteTranslations: Record<SiteLocale, SiteTranslations> = {
         },
         {
           id: 2,
-          title: '3rd Place in the 2025 DIY Province Cloud Computing LKS',
+          title: '3rd Place in the 2025 DIY Cloud Computing LKS',
           date: '2025',
           image: 'https://ik.imagekit.io/vinsa/LKSCCDIY25.jpeg',
         },
         {
           id: 3,
-          title: '3rd Place in the 2026 DIY Province ITNSA LKS',
+          title: '3rd Place in the 2026 DIY ITNSA LKS',
           date: '2026',
           image: 'https://ik.imagekit.io/vinsa/LKSITNSADIY2026.jpeg',
         },
